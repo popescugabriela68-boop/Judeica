@@ -12,7 +12,7 @@
       --navy-deepest:#081224; --navy-primary:#0d1b34; --navy-surface:#0f1f3b; --navy-elevated:#142748; --navy-card:#122341;
       --navy-border:rgba(200,168,107,0.22); --navy-border-subtle:rgba(244,241,234,0.09);
       --alabaster:#f5f2eb; --silver-muted:#a6b1c2;
-      --studio-frame:radial-gradient(circle at 50% 42%, #c7d7ea 0%, #a9bfd8 100%);
+      --product-bg:#c4d3db;
       --gold-accent:#c8a86b; --gold-light:#e2c593;
       --font-serif:'Bona Nova',Georgia,serif; --font-sans:'Assistant',-apple-system,BlinkMacSystemFont,sans-serif;
       --container:1360px; --transition:all 0.35s cubic-bezier(0.22,1,0.36,1);
@@ -63,42 +63,37 @@
     .advantage-item h3 { font-size:13.5px; font-weight:700; letter-spacing:0.06em; color:var(--alabaster); margin-bottom:4px; }
     .advantage-item p { font-size:12px; color:var(--silver-muted); line-height:1.45; max-width:210px; }
 
-    /* 6-CATEGORY CAROUSEL (DARK NAVY) */
+    /* 6-CATEGORY CAROUSEL — 3 LANDSCAPE 4:3 CARDS ON DESKTOP (No ugly side cropping) */
     .categories-section { background:var(--navy-primary); padding-block:74px 92px; }
     .categories-top-bar { display:flex; justify-content:flex-end; align-items:center; gap:18px; margin-bottom:20px; }
     .carousel-nav { display:inline-flex; align-items:center; gap:8px; }
-    .car-arrow {
-      width:32px; height:32px; border-radius:50%; border:1px solid rgba(200,168,107,0.38);
-      display:inline-flex; align-items:center; justify-content:center;
-      font-size:13px; color:var(--alabaster); transition:var(--transition);
-    }
+    .car-arrow { width:32px; height:32px; border-radius:50%; border:1px solid rgba(200,168,107,0.38); display:inline-flex; align-items:center; justify-content:center; font-size:13px; color:var(--alabaster); transition:var(--transition); }
     .car-arrow:hover:not(:disabled) { border-color:var(--gold-accent); background:var(--gold-accent); color:var(--navy-deepest); }
     .car-arrow:disabled { opacity:0.28; cursor:default; }
     .view-all-collections { font-size:12px; font-weight:600; letter-spacing:0.08em; color:var(--alabaster); border-bottom:1px solid var(--gold-accent); padding-bottom:4px; display:inline-flex; align-items:center; gap:8px; transition:var(--transition); }
     .view-all-collections:hover { color:var(--gold-light); }
-
     .collections-layout { display:grid; grid-template-columns:0.78fr 3.22fr; gap:30px; align-items:center; }
     .collections-intro { padding-left:8px; }
     .section-eyebrow { display:block; font-size:11px; font-weight:600; letter-spacing:0.16em; color:var(--gold-accent); margin-bottom:12px; }
     .collections-title { font-family:var(--font-serif); font-size:clamp(30px,2.8vw,42px); font-weight:400; line-height:1.12; color:var(--alabaster); }
     .collections-title em { font-style:italic; color:var(--gold-light); }
-
     .carousel-viewport { overflow:hidden; width:100%; }
     .carousel-track { display:flex; gap:14px; transition:transform 0.55s cubic-bezier(0.22,1,0.36,1); will-change:transform; }
     .cat-card {
-      flex:0 0 calc((100% - 42px) / 4);
-      position:relative; height:328px; overflow:hidden; background:var(--navy-card);
+      flex:0 0 calc((100% - 28px) / 3);
+      aspect-ratio:4 / 3;
+      position:relative; overflow:hidden; background:var(--navy-card);
       border:1px solid var(--navy-border-subtle); display:flex; flex-direction:column; justify-content:flex-end; transition:var(--transition);
     }
     .cat-card:hover { border-color:var(--gold-accent); }
-    .cat-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(0.22,1,0.36,1); }
-    .cat-card:hover img { transform:scale(1.06); }
-    .cat-card-overlay { position:relative; z-index:2; padding:54px 18px 18px; background:linear-gradient(180deg,rgba(8,18,36,0) 0%,rgba(8,18,36,0.78) 44%,rgba(8,18,36,0.96) 100%); }
-    .cat-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; }
+    .cat-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .cat-card:hover img { transform:scale(1.05); }
+    .cat-card-overlay { position:relative; z-index:2; padding:34px 16px 14px; background:linear-gradient(180deg,rgba(8,18,36,0) 0%,rgba(8,18,36,0.72) 48%,rgba(8,18,36,0.92) 100%); }
+    .cat-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:3px; }
     .cat-title-row h3 { font-size:15.5px; font-weight:500; letter-spacing:0.05em; color:var(--alabaster); }
     .cat-arrow { font-size:15px; color:var(--gold-light); transition:transform 0.3s ease; }
     .cat-card:hover .cat-arrow { transform:translateX(-5px); }
-    .cat-card-overlay p { font-size:12px; font-weight:300; color:rgba(245,242,235,0.78); line-height:1.4; }
+    .cat-card-overlay p { font-size:12px; font-weight:300; color:rgba(245,242,235,0.82); line-height:1.35; }
 
     /* PHILOSOPHY */
     .philosophy-section { background:var(--navy-deepest); border-top:1px solid var(--navy-border-subtle); border-bottom:1px solid var(--navy-border-subtle); overflow:hidden; }
@@ -116,7 +111,7 @@
     .philosophy-strip { background:var(--navy-deepest); padding:26px 0 26px 26px; display:flex; }
     .philosophy-strip img { width:100%; height:100%; object-fit:cover; filter:contrast(1.04) brightness(0.88); }
 
-    /* BEST SELLERS (product1-4.jpg inside studio-frame) */
+    /* BEST SELLERS — ISOLATED PRODUCTS ON SOLID #C4D3DB */
     .bestsellers-section { background:var(--navy-primary); padding-block:88px; }
     .bestsellers-header { display:flex; align-items:center; justify-content:center; gap:28px; margin-bottom:50px; }
     .bestsellers-header .line { flex:1; height:1px; background:var(--navy-border); max-width:320px; }
@@ -124,9 +119,11 @@
     .bestsellers-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
     .product-card { display:flex; flex-direction:column; cursor:pointer; background:var(--navy-card); border:1px solid var(--navy-border-subtle); padding:14px 14px 20px; transition:var(--transition); }
     .product-card:hover { border-color:var(--gold-accent); transform:translateY(-4px); }
-    .product-img-box { position:relative; aspect-ratio:1/1.04; background:var(--studio-frame); margin-bottom:16px; overflow:hidden; }
-    .product-img-box img { width:100%; height:100%; object-fit:cover; transition:transform 0.55s cubic-bezier(0.22,1,0.36,1); }
-    .product-card:hover .product-img-box img { transform:scale(1.06); }
+    .product-img-box { position:relative; aspect-ratio:1/1.04; background:var(--product-bg); display:flex; align-items:center; justify-content:center; margin-bottom:16px; overflow:hidden; }
+    .product-img-box img { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; transform:scale(1.75); transition:transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .product-card:hover .product-img-box img { transform:scale(1.84); }
+    .product-img-box img.scale-menorah { transform:scale(1.24); }
+    .product-card:hover .product-img-box img.scale-menorah { transform:scale(1.32); }
     .btn-add-hover { position:absolute; bottom:12px; left:12px; right:12px; padding:11px 14px; background:rgba(13,27,52,0.94); backdrop-filter:blur(6px); color:var(--alabaster); border:1px solid var(--gold-accent); font-size:12.5px; font-weight:600; letter-spacing:0.08em; opacity:0; transform:translateY(12px); pointer-events:none; transition:var(--transition); z-index:3; }
     .product-card:hover .btn-add-hover { opacity:1; transform:translateY(0); pointer-events:auto; }
     .btn-add-hover:hover { background:var(--gold-accent); color:var(--navy-deepest); }
@@ -138,7 +135,7 @@
     .swatch-dot.active { border-color:var(--gold-light); }
     .product-price { font-size:14.5px; font-weight:600; color:var(--gold-light); }
 
-    /* SPOTLIGHT (Untouched raw photos — NO background/gradient changes on the image) */
+    /* SPOTLIGHT — ORIGINAL INITIAL PHOTOS UNTOUCHED */
     .spotlight-section { background:var(--navy-elevated); border-top:1px solid var(--navy-border-subtle); overflow:hidden; }
     .spotlight-grid { display:grid; grid-template-columns:1.05fr 0.95fr; min-height:490px; align-items:stretch; }
     .spotlight-photo { position:relative; overflow:hidden; min-height:360px; }
@@ -190,8 +187,8 @@
     .drawer-body { flex:1; overflow-y:auto; padding:20px 24px; }
     .cart-empty { text-align:center; color:var(--silver-muted); padding-block:48px; font-size:14px; }
     .cart-item { display:flex; gap:14px; padding-block:14px; border-bottom:1px solid var(--navy-border-subtle); align-items:center; }
-    .cart-item-img { width:64px; height:64px; background:var(--studio-frame); overflow:hidden; flex-shrink:0; }
-    .cart-item-img img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-img { width:64px; height:64px; background:var(--product-bg); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+    .cart-item-img img { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; transform:scale(1.4); }
     .cart-item-info { flex:1; }
     .cart-item-info h4 { font-family:var(--font-serif); font-size:16px; margin-bottom:2px; }
     .cart-item-meta { font-size:12.5px; color:var(--silver-muted); }
@@ -252,7 +249,7 @@
     </div></div>
   </section>
 
-  <!-- 6-CATEGORY CAROUSEL -->
+  <!-- 6-CATEGORY CAROUSEL (3 wide 4:3 cards on desktop) -->
   <section id="categories" class="categories-section">
     <div class="container">
       <div class="categories-top-bar">
@@ -271,48 +268,12 @@
 
         <div class="carousel-viewport" id="catViewport">
           <div class="carousel-track" id="catTrack">
-            <a href="product-dark.html?item=mezuzah" class="cat-card">
-              <img src="cat_mezuzot.jpg" alt="מזוזות" />
-              <div class="cat-card-overlay">
-                <div class="cat-title-row"><h3>מזוזות</h3><span class="cat-arrow">←</span></div>
-                <p>בתי מזוזה אדריכליים וקלפים כשרים.</p>
-              </div>
-            </a>
-            <a href="product-dark.html?item=candlesticks" class="cat-card">
-              <img src="cat_sfesnice.jpg" alt="פמוטים" />
-              <div class="cat-card-overlay">
-                <div class="cat-title-row"><h3>פמוטים</h3><span class="cat-arrow">←</span></div>
-                <p>פמוטי שבת פיסוליים מבטון ופליז.</p>
-              </div>
-            </a>
-            <a href="product-dark.html?item=kiddush" class="cat-card">
-              <img src="cat_pahare%20pentru%20Kiddush.jpg" alt="כוסות קידוש" />
-              <div class="cat-card-overlay">
-                <div class="cat-title-row"><h3>כוסות קידוש</h3><span class="cat-arrow">←</span></div>
-                <p>גביעי קידוש עם ציפוי פנים מוזהב.</p>
-              </div>
-            </a>
-            <a href="product-dark.html?item=menorah" class="cat-card">
-              <img src="cat_sarbatori.jpg" alt="חגים" />
-              <div class="cat-card-overlay">
-                <div class="cat-title-row"><h3>חגים</h3><span class="cat-arrow">←</span></div>
-                <p>חנוכיות מינימליסטיות וצלחות סדר.</p>
-              </div>
-            </a>
-            <a href="product-dark.html?item=mezuzah" class="cat-card">
-              <img src="cat_placute%20cu%20binecuvantari.jpg" alt="לוחות ברכה" />
-              <div class="cat-card-overlay">
-                <div class="cat-title-row"><h3>לוחות ברכה</h3><span class="cat-arrow">←</span></div>
-                <p>ברכות הבית ולוחות טקס אדריכליים.</p>
-              </div>
-            </a>
-            <a href="product-dark.html?item=kiddush" class="cat-card">
-              <img src="cat_seturi%20pentru%20cadouri.jpg" alt="סטים למתנות" />
-              <div class="cat-card-overlay">
-                <div class="cat-title-row"><h3>סטים למתנות</h3><span class="cat-arrow">←</span></div>
-                <p>מארזים שלמים לחנוכת בית ואירוח.</p>
-              </div>
-            </a>
+            <a href="product-dark.html?item=mezuzah" class="cat-card"><img src="cat1.jpg" alt="מזוזות" /><div class="cat-card-overlay"><div class="cat-title-row"><h3>מזוזות</h3><span class="cat-arrow">←</span></div><p>בתי מזוזה אדריכליים וקלפים כשרים.</p></div></a>
+            <a href="product-dark.html?item=candlesticks" class="cat-card"><img src="cat2.jpeg" alt="פמוטים" /><div class="cat-card-overlay"><div class="cat-title-row"><h3>פמוטים</h3><span class="cat-arrow">←</span></div><p>פמוטי שבת פיסוליים מבטון ופליז.</p></div></a>
+            <a href="product-dark.html?item=kiddush" class="cat-card"><img src="cat3.jpeg" alt="כוסות קידוש" /><div class="cat-card-overlay"><div class="cat-title-row"><h3>כוסות קידוש</h3><span class="cat-arrow">←</span></div><p>גביעי קידוש עם ציפוי פנים מוזהב.</p></div></a>
+            <a href="product-dark.html?item=menorah" class="cat-card"><img src="cat4.jpeg" alt="חגים" /><div class="cat-card-overlay"><div class="cat-title-row"><h3>חגים</h3><span class="cat-arrow">←</span></div><p>חנוכיות מינימליסטיות וצלחות סדר.</p></div></a>
+            <a href="product-dark.html?item=mezuzah" class="cat-card"><img src="cat5.jpeg" alt="לוחות ברכה" /><div class="cat-card-overlay"><div class="cat-title-row"><h3>לוחות ברכה</h3><span class="cat-arrow">←</span></div><p>ברכות הבית ולוחות טקס אדריכליים.</p></div></a>
+            <a href="product-dark.html?item=kiddush" class="cat-card"><img src="cat6.png" alt="סטים למתנות" /><div class="cat-card-overlay"><div class="cat-title-row"><h3>סטים למתנות</h3><span class="cat-arrow">←</span></div><p>מארזים שלמים לחנוכת בית ואירוח.</p></div></a>
           </div>
         </div>
       </div>
@@ -327,31 +288,31 @@
     </div>
   </section>
 
-  <!-- BEST SELLERS (product1-4.jpg) -->
+  <!-- BEST SELLERS — ISOLATED PRODUCTS ON #C4D3DB -->
   <section id="bestsellers" class="bestsellers-section">
     <div class="container">
       <div class="bestsellers-header"><div class="line"></div><h2>רבי המכר של הסטודיו</h2><div class="line"></div></div>
       <div class="bestsellers-grid">
         <article class="product-card" onclick="window.location.href='product-dark.html?item=mezuzah'">
-          <div class="product-img-box"><img src="product1.jpg" alt="בית מזוזה מינימליסטי קו" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('mezuzah')">הוספה לסל</button></div>
+          <div class="product-img-box"><img src="image%206.png" onerror="this.onerror=null;this.src='product1.jpg';" alt="בית מזוזה מינימליסטי קו" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('mezuzah')">הוספה לסל</button></div>
           <h3>בית מזוזה מינימליסטי ״קו״</h3>
           <div class="card-swatches" onclick="event.stopPropagation();"><button class="swatch-dot active" onclick="pickColor(this)"><span style="background:#9aa0a6;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#444950;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#92563d;"></span></button></div>
           <div class="product-price" dir="ltr" style="text-align:right;">₪210 / $58 USD</div>
         </article>
         <article class="product-card" onclick="window.location.href='product-dark.html?item=candlesticks'">
-          <div class="product-img-box"><img src="product2.jpg" alt="זוג פמוטים פיסוליים" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('candlesticks')">הוספה לסל</button></div>
+          <div class="product-img-box"><img src="image%207.png" onerror="this.onerror=null;this.src='product2.jpg';" alt="זוג פמוטים פיסוליים" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('candlesticks')">הוספה לסל</button></div>
           <h3>זוג פמוטים פיסוליים</h3>
           <div class="card-swatches" onclick="event.stopPropagation();"><button class="swatch-dot active" onclick="pickColor(this)"><span style="background:#9aa0a6;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#444950;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#92563d;"></span></button></div>
           <div class="product-price" dir="ltr" style="text-align:right;">₪340 / $95 USD</div>
         </article>
         <article class="product-card" onclick="window.location.href='product-dark.html?item=kiddush'">
-          <div class="product-img-box"><img src="product3.jpg" alt="סט קידוש בטון ופליז" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('kiddush')">הוספה לסל</button></div>
+          <div class="product-img-box"><img src="image%208.png" onerror="this.onerror=null;this.src='product3.jpg';" alt="סט קידוש בטון ופליז" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('kiddush')">הוספה לסל</button></div>
           <h3>סט קידוש בטון ופליז</h3>
           <div class="card-swatches" onclick="event.stopPropagation();"><button class="swatch-dot active" onclick="pickColor(this)"><span style="background:#9aa0a6;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#444950;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#92563d;"></span></button></div>
           <div class="product-price" dir="ltr" style="text-align:right;">₪420 / $115 USD</div>
         </article>
         <article class="product-card" onclick="window.location.href='product-dark.html?item=menorah'">
-          <div class="product-img-box"><img src="product4.jpg" alt="חנוכיית פאסט מינימליסטית" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('menorah')">הוספה לסל</button></div>
+          <div class="product-img-box"><img src="image%205.png" class="scale-menorah" onerror="this.onerror=null;this.src='product4.jpg';" alt="חנוכיית פאסט מינימליסטית" /><button class="btn-add-hover" onclick="event.stopPropagation(); addToCart('menorah')">הוספה לסל</button></div>
           <h3>חנוכיית פאסט מינימליסטית</h3>
           <div class="card-swatches" onclick="event.stopPropagation();"><button class="swatch-dot active" onclick="pickColor(this)"><span style="background:#9aa0a6;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#444950;"></span></button><button class="swatch-dot" onclick="pickColor(this)"><span style="background:#92563d;"></span></button></div>
           <div class="product-price" dir="ltr" style="text-align:right;">₪720 / $198 USD</div>
@@ -360,12 +321,10 @@
     </div>
   </section>
 
-  <!-- LAST SECTION ABOVE FOOTER (Original untouched images, NO overlay/background changes) -->
+  <!-- LAST SECTION ABOVE FOOTER — ORIGINAL INITIAL PHOTOS UNCHANGED -->
   <section id="spotlight" class="spotlight-section">
     <div class="spotlight-grid">
-      <div class="spotlight-photo">
-        <img id="spotImg" src="cat_sarbatori.jpg" alt="חנוכיית פאסט מינימליסטית" />
-      </div>
+      <div class="spotlight-photo"><img id="spotImg" src="image%202.jpg" alt="חנוכיית פאסט מינימליסטית" /></div>
       <div class="spotlight-info">
         <div>
           <div class="spotlight-top-meta"><span class="spotlight-tag">פריט נבחר מהסטודיו</span><span class="spotlight-counter" id="spotCounter" dir="ltr">01 / 04</span></div>
@@ -385,14 +344,11 @@
     </div>
   </section>
 
-  <!-- FOOTER WITH NEW LOGO ONLY -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index-dark.html" class="logo-svg-link" aria-label="Kav Judaica">
-            <img src="judaica%20logo.svg" alt="Kav Judaica" class="logo-svg-footer" />
-          </a>
+          <a href="index-dark.html" class="logo-svg-link" aria-label="Kav Judaica"><img src="judaica%20logo.svg" alt="Kav Judaica" class="logo-svg-footer" /></a>
           <p>סטודיו ירושלמי ליצירת אובייקטי יודאיקה אדריכליים מבטון מינרלי ופליז, בעבודת יד מוקפדת ובשפה על-זמנית.</p>
         </div>
         <div class="footer-col"><h4>קולקציות</h4><ul><li><a href="product-dark.html?item=mezuzah">מזוזות</a></li><li><a href="product-dark.html?item=candlesticks">פמוטים</a></li><li><a href="product-dark.html?item=kiddush">כוסות קידוש</a></li><li><a href="product-dark.html?item=menorah">חגים ומתנות</a></li></ul></div>
@@ -412,7 +368,7 @@
     function getVisibleCats() {
       if (window.innerWidth <= 580) return 1;
       if (window.innerWidth <= 1180) return 2;
-      return 4;
+      return 3;
     }
     function updateCatCarousel() {
       const track = document.getElementById('catTrack');
@@ -429,15 +385,15 @@
     window.addEventListener('resize', updateCatCarousel);
 
     const CATALOG = {
-      mezuzah:{title:'בית מזוזה מינימליסטי ״קו״',price:210,img:'product1.jpg'},
-      candlesticks:{title:'זוג פמוטים פיסוליים',price:340,img:'product2.jpg'},
-      kiddush:{title:'סט קידוש בטון ופליז',price:420,img:'product3.jpg'},
-      menorah:{title:'חנוכיית פאסט מינימליסטית',price:720,img:'product4.jpg'}
+      mezuzah:{title:'בית מזוזה מינימליסטי ״קו״',price:210,img:'image 6.png'},
+      candlesticks:{title:'זוג פמוטים פיסוליים',price:340,img:'image 7.png'},
+      kiddush:{title:'סט קידוש בטון ופליז',price:420,img:'image 8.png'},
+      menorah:{title:'חנוכיית פאסט מינימליסטית',price:720,img:'image 5.png'}
     };
     const SPOTLIGHTS = [
-      {key:'menorah',img:'cat_sarbatori.jpg',title:'חנוכיית פאסט מינימליסטית',desc:'איזון מדויק בין אדריכלות שקטה לבין אור חמים. נוצקת במקשה אחת מבטון מינרלי עם חריצים אלכסוניים הלוכדים את זוהר הנרות.',material:'בטון מינרלי יצוק',size:'32 × 18 × 9 cm',price:'₪720'},
-      {key:'mezuzah',img:'cat_mezuzot.jpg',title:'בית מזוזה מינימליסטי ״קו״',desc:'בית שקט ואדריכלי לכתב הקודש. משובץ באות ש׳ מפליז מוברש ואטום בשכבת הגנה ייעודית לכניסת הבית.',material:'בטון ופליז מוברש',size:'14.5 × 3.1 × 2.2 cm',price:'₪210'},
-      {key:'candlesticks',img:'cat_sfesnice.jpg',title:'זוג פמוטים פיסוליים',desc:'פמוטי שבת בחריטה אנכית מדויקת, יצוקים מבטון טבעי עם תושבת נר פנימית מפליז לשולחן שבת מואר ונקי.',material:'בטון מחורץ ופליז',size:'21 × 6.8 cm',price:'₪340'},
+      {key:'menorah',img:'image 2.jpg',title:'חנוכיית פאסט מינימליסטית',desc:'איזון מדויק בין אדריכלות שקטה לבין אור חמים. נוצקת במקשה אחת מבטון מינרלי עם חריצים אלכסוניים הלוכדים את זוהר הנרות.',material:'בטון מינרלי יצוק',size:'32 × 18 × 9 cm',price:'₪720'},
+      {key:'mezuzah',img:'image 3.jpg',title:'בית מזוזה מינימליסטי ״קו״',desc:'בית שקט ואדריכלי לכתב הקודש. משובץ באות ש׳ מפליז מוברש ואטום בשכבת הגנה ייעודית לכניסת הבית.',material:'בטון ופליז מוברש',size:'14.5 × 3.1 × 2.2 cm',price:'₪210'},
+      {key:'candlesticks',img:'image 4.jpg',title:'זוג פמוטים פיסוליים',desc:'פמוטי שבת בחריטה אנכית מדויקת, יצוקים מבטון טבעי עם תושבת נר פנימית מפליז לשולחן שבת מואר ונקי.',material:'בטון מחורץ ופליז',size:'21 × 6.8 cm',price:'₪340'},
       {key:'kiddush',img:'hero image 1.jpg',title:'סט קידוש בטון ופליז',desc:'גביע קידוש אדריכלי עם פנים מצופה זהב הכשר לשתייה ולברכה, בליווי צלחת תואמת בעיטור שפת פליז דקה.',material:'בטון וציפוי מוזהב',size:'150 ml · 10.5 cm',price:'₪420'}
     ];
     let spotIdx=0;
